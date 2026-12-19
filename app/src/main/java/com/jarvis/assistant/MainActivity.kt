@@ -159,9 +159,11 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         for (x in w) { val i = s.indexOf(x); if (i >= 0) return s.substring(i + x.length).trim() }
         return ""
     }
-    private fun go(url: String) = ui.postDelayed({
-        try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (e: Exception) { say("Ye kholne mein dikkat aayi.") }
-    }, 900)
+    private fun go(url: String) {
+        ui.postDelayed({
+            try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (e: Exception) { say("Ye kholne mein dikkat aayi.") }
+        }, 900)
+    }
     private fun launch(i: Intent): Boolean = try { startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); true } catch (e: Exception) { false }
 
     private fun openApp(name: String): Boolean {
